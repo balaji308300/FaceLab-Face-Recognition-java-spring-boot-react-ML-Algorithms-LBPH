@@ -1,0 +1,14 @@
+backend/target/
+backend/data/models/classifierLBPH.yml
+frontend/node_modules/
+frontend/dist/
+**/.env
+**/.env.*
+!**/.env.example
+backend/target/
+backend/data/models/classifierLBPH.yml
+frontend/node_modules/
+frontend/dist/
+**/.env
+**/.env.*
+!**/.env.example

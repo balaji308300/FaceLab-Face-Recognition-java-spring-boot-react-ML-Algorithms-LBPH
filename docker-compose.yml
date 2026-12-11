@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: face-recognition-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: face_recognition
+      MYSQL_USER: faceapp
+      MYSQL_PASSWORD: faceapp_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3307:3306"
+    volumes:
+      - face_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  face_mysql_data:
